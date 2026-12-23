@@ -3,57 +3,49 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEON RACING</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080b13;color:white;font-family:Tahoma,Arial;overflow-x:hidden}
+body{margin:0;background:#080b13;color:white;font-family:Tahoma,Arial}
 button{font-family:inherit;cursor:pointer}
-#garage{min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#202c42,#080b13 70%);padding:24px}
-.top{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:auto}
-.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:#00eaff;text-shadow:0 0 18px #00eaff}
+#garage{min-height:100vh;padding:22px;background:radial-gradient(ellipse at 50% 35%,#202c42,#080b13 70%)}
+.top{display:flex;justify-content:space-between;max-width:1100px;margin:auto}
+.logo{font-size:27px;font-weight:900;color:#00eaff;letter-spacing:3px}
 .coins{background:#172438;border:1px solid #31516c;border-radius:20px;padding:10px 18px;color:#ffe27a}
-h1{text-align:center;margin:35px 0 8px;font-size:30px}
+h1{text-align:center;margin:35px 0 8px}
 .sub{text-align:center;color:#8ca2ba;font-size:13px}
-.garagebox{max-width:1000px;margin:25px auto;background:#101a2a;border:1px solid #263d58;border-radius:22px;padding:25px;box-shadow:0 20px 70px #0008}
-.carstage{height:240px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(145deg,#17263a,#0c1421);border-radius:16px;overflow:hidden}
-.carstage:before{content:"";position:absolute;width:420px;height:80px;border-radius:50%;background:#00d9ff22;filter:blur(28px)}
-.carvisual{font-size:110px;filter:drop-shadow(0 10px 15px #000);z-index:1}
-.arrow{position:absolute;z-index:2;background:#20354d;color:white;border:1px solid #45617c;border-radius:50%;width:48px;height:48px;font-size:25px}
-.arrow:hover{background:#00a9ce}
+.garagebox{max-width:1000px;margin:25px auto;background:#101a2a;border:1px solid #263d58;border-radius:22px;padding:25px}
+.carstage{height:220px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(145deg,#17263a,#0c1421);border-radius:16px}
+.carvisual{font-size:110px}
+.arrow{position:absolute;background:#20354d;color:white;border:1px solid #45617c;border-radius:50%;width:48px;height:48px;font-size:25px}
 #prev{right:18px}#next{left:18px}
 .carname{text-align:center;font-size:23px;font-weight:bold;margin:17px}
-.carstats{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;color:#9eb4cb;font-size:13px}
-.stat{background:#18283d;padding:10px 16px;border-radius:10px}
+.carstats,.colors{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:15px}
+.stat{background:#18283d;padding:10px 16px;border-radius:10px;color:#9eb4cb;font-size:13px}
 .stat b{color:#00eaff}
-.colors{display:flex;justify-content:center;gap:12px;margin:20px}
 .color{width:27px;height:27px;border-radius:50%;border:3px solid #ffffff55}
 .color.active{outline:2px solid white;outline-offset:3px}
-.sectiontitle{font-size:17px;margin:25px 0 13px;color:#dcecff}
+.sectiontitle{font-size:17px;margin:25px 0 13px}
 .difficulties{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .diff{background:#1b2b40;color:#aabbd0;border:1px solid #304a65;border-radius:12px;padding:14px 5px}
-.diff strong{display:block;font-size:15px;margin-bottom:6px}
+.diff strong{display:block;margin-bottom:6px}
 .diff small{font-size:10px}
-.diff.active{background:#073b4a;border-color:#00eaff;color:white;box-shadow:0 0 16px #00d9ff33}
+.diff.active{background:#073b4a;border-color:#00eaff;color:white}
 .start{display:block;width:100%;margin-top:24px;padding:17px;border-radius:12px;background:linear-gradient(90deg,#00a9c9,#00eaff);color:#00131a;font-size:19px;font-weight:900}
-.start:hover{filter:brightness(1.15)}
 .note{text-align:center;color:#738ba5;font-size:11px;margin-top:15px}
 #gameScreen{display:none;min-height:100vh;background:#080b13;padding:12px}
 .hud{max-width:1000px;margin:0 auto 10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.hud div{background:#142238;border:1px solid #2a4561;border-radius:10px;padding:9px 13px;font-size:13px}
+.hud div{background:#142238;border:1px solid #2a4561;border-radius:10px;padding:10px;font-size:13px}
 .hud b{color:#00eaff}
-canvas{display:block;width:min(100%,1000px);height:auto;margin:auto;border:2px solid #30475d;border-radius:12px;background:#172b23;touch-action:none}
+canvas{display:block;width:min(100%,1000px);height:auto;margin:auto;border:2px solid #30475d;border-radius:12px;touch-action:none}
 .controls{max-width:1000px;margin:12px auto;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .controlhint{color:#91a7bd;font-size:12px}
 .gamebtn{background:#20364f;color:white;padding:11px 17px;border-radius:10px}
 #result{display:none;position:fixed;inset:0;background:#000c;align-items:center;justify-content:center;z-index:5}
 .resultbox{background:#142238;border:1px solid #00d9ff;padding:35px;border-radius:20px;text-align:center;min-width:280px}
 .resultbox h2{color:#00eaff}
-@media(max-width:600px){
- #garage{padding:12px}.garagebox{padding:14px}
- .difficulties{grid-template-columns:repeat(2,1fr)}
- .carstage{height:190px}.carvisual{font-size:85px}
-}
+@media(max-width:600px){.difficulties{grid-template-columns:repeat(2,1fr)}.garagebox{padding:14px}}
 </style>
 </head>
 <body>
@@ -63,25 +55,20 @@ canvas{display:block;width:min(100%,1000px);height:auto;margin:auto;border:2px s
   <div class="logo">⚡ NEON RACING</div>
   <div class="coins">🪙 <span id="coins">0</span></div>
  </div>
-
  <h1>گاراژ مسابقه</h1>
- <div class="sub">ماشینت را انتخاب کن، قدرت رقبا را تنظیم کن و برو مسابقه!</div>
-
+ <div class="sub">ماشینت را انتخاب کن، قدرت رقبا را تنظیم کن و مسابقه بده!</div>
  <div class="garagebox">
   <div class="carstage">
    <button class="arrow" id="prev">❯</button>
    <div class="carvisual" id="carVisual">🏎️</div>
    <button class="arrow" id="next">❮</button>
   </div>
-
   <div class="carname" id="carName">NEON GT</div>
-
   <div class="carstats">
    <div class="stat">سرعت: <b id="speedStat">۸۵</b></div>
    <div class="stat">شتاب: <b id="accelStat">۸۰</b></div>
-   <div class="stat">فرمان‌پذیری: <b id="handleStat">۸۰</b></div>
+   <div class="stat">فرمان: <b id="handleStat">۸۰</b></div>
   </div>
-
   <div class="sectiontitle">🎨 رنگ ماشین</div>
   <div class="colors">
    <button class="color active" data-color="#00d9ff" style="background:#00d9ff"></button>
@@ -91,31 +78,27 @@ canvas{display:block;width:min(100%,1000px);height:auto;margin:auto;border:2px s
    <button class="color" data-color="#eeeeee" style="background:#eeeeee"></button>
    <button class="color" data-color="#35e58a" style="background:#35e58a"></button>
   </div>
-
-  <div class="sectiontitle">🏁 قدرت رقیب‌ها را انتخاب کن</div>
+  <div class="sectiontitle">🏁 قدرت رقیب‌ها</div>
   <div class="difficulties">
    <button class="diff" data-level="easy"><strong>🟢 آسان</strong><small>مناسب شروع</small></button>
-   <button class="diff active" data-level="normal"><strong>🔵 معمولی</strong><small>رقابت متعادل</small></button>
-   <button class="diff" data-level="hard"><strong>🟠 سخت</strong><small>رقیب‌های سریع</small></button>
+   <button class="diff active" data-level="normal"><strong>🔵 معمولی</strong><small>متعادل</small></button>
+   <button class="diff" data-level="hard"><strong>🟠 سخت</strong><small>سریع</small></button>
    <button class="diff" data-level="pro"><strong>🔴 حرفه‌ای</strong><small>چالش جدی</small></button>
   </div>
-
   <button class="start" id="start">🚦 شروع مسابقه</button>
-  <div class="note">۵ رقیب هوشمند • ۳ دور مسابقه • دریفت و نیترو</div>
+  <div class="note">۵ رقیب • ۳ دور • دریفت و نیترو</div>
  </div>
 </div>
 
 <div id="gameScreen">
  <div class="hud">
-  <div>🏁 دور: <b id="lap">۱ / ۳</b></div>
+  <div>🏁 دور: <b id="lap">۰ / ۳</b></div>
   <div>🏎️ رتبه: <b id="rank">۱</b></div>
   <div>⚡ سرعت: <b id="speed">۰</b></div>
   <div>💨 دریفت: <b id="drift">۰</b></div>
   <div>🔋 نیترو: <b id="nitroText">۱۰۰٪</b></div>
  </div>
-
  <canvas id="game" width="1000" height="650"></canvas>
-
  <div class="controls">
   <div class="controlhint">W / ↑ گاز • S / ↓ ترمز • A / D فرمان • SPACE نیترو • SHIFT دریفت</div>
   <button class="gamebtn" id="back">⟵ بازگشت به گاراژ</button>
@@ -132,16 +115,13 @@ canvas{display:block;width:min(100%,1000px);height:auto;margin:auto;border:2px s
 
 <script>
 const $=id=>document.getElementById(id);
-
 const cars=[
  {name:"NEON GT",emoji:"🏎️",speed:85,accel:80,handling:80,power:1},
  {name:"STORM X",emoji:"🚗",speed:95,accel:72,handling:70,power:1.08},
  {name:"VOLT RS",emoji:"🏎️",speed:78,accel:95,handling:92,power:.96},
  {name:"PHANTOM",emoji:"🚘",speed:90,accel:86,handling:86,power:1.04}
 ];
-
 let selected=0,color="#00d9ff",difficulty="normal",coins=0;
-
 function showCar(){
  const c=cars[selected];
  $("carName").textContent=c.name;
@@ -150,390 +130,202 @@ function showCar(){
  $("accelStat").textContent=c.accel;
  $("handleStat").textContent=c.handling;
 }
-
 $("prev").onclick=()=>{selected=(selected+cars.length-1)%cars.length;showCar()};
 $("next").onclick=()=>{selected=(selected+1)%cars.length;showCar()};
-
-document.querySelectorAll(".color").forEach(b=>{
- b.onclick=()=>{
-  color=b.dataset.color;
-  document.querySelectorAll(".color").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active");
- };
+document.querySelectorAll(".color").forEach(b=>b.onclick=()=>{
+ color=b.dataset.color;
+ document.querySelectorAll(".color").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");
+});
+document.querySelectorAll(".diff").forEach(b=>b.onclick=()=>{
+ difficulty=b.dataset.level;
+ document.querySelectorAll(".diff").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");
 });
 
-document.querySelectorAll(".diff").forEach(b=>{
- b.onclick=()=>{
-  difficulty=b.dataset.level;
-  document.querySelectorAll(".diff").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active");
- };
-});
-
-const canvas=$("game");
-const ctx=canvas.getContext("2d");
-const W=canvas.width,H=canvas.height;
-const CX=500,CY=320,RX=330,RY=220,ROAD=100;
-
-let player,opponents=[];
-let running=false,last=0;
-let keys={};
-let nitro=100,driftScore=0,totalDrift=0,lap=1;
-let playerAngle=0,finish=false;
-
+const canvas=$("game"),ctx=canvas.getContext("2d");
+const W=canvas.width,H=canvas.height,CX=500,CY=320,RX=330,RY=220,ROAD=100;
+let player,opponents=[],running=false,last=0,keys={};
+let nitro=100,totalDrift=0,lap=0,finish=false;
+let raceDirection=0,lastCrossTime=0;
+const START_ANGLE=-Math.PI/2;
 const levels={
  easy:{speed:3.25,skill:.64,turn:2.1,avoid:.65},
  normal:{speed:4.15,skill:.82,turn:2.5,avoid:.85},
  hard:{speed:4.85,skill:.98,turn:2.9,avoid:1},
  pro:{speed:5.25,skill:1.08,turn:3.2,avoid:1.15}
 };
-
 function track(t,lane=0){
- return {
-  x:CX+(RX+lane)*Math.cos(t),
-  y:CY+(RY+lane*.67)*Math.sin(t)
- };
+ return {x:CX+(RX+lane)*Math.cos(t),y:CY+(RY+lane*.67)*Math.sin(t)};
 }
-
 function trackAngle(t,lane=0){
  const a=track(t,lane),b=track(t+.01,lane);
  return Math.atan2(b.y-a.y,b.x-a.x);
 }
-
-function makeCar(t,lane,color,ai=false,index=0){
+function makeCar(t,lane,col,ai=false,index=0){
  const p=track(t,lane);
- return {
-  x:p.x,y:p.y,angle:trackAngle(t,lane),
-  color,ai,index,lane,t,
-  speed:0,lap:0,prevT:t,
-  currentSpeed:0,aiSpeed:4,skill:1,
-  turnPower:2.5,avoid:1
- };
+ return {x:p.x,y:p.y,angle:trackAngle(t,lane),color:col,ai,index,lane,t,speed:0,lap:0,prevT:t,currentSpeed:0,aiSpeed:4,skill:1,turnPower:2.5,avoid:1,vx:0,vy:0};
 }
-
 function startRace(){
  $("garage").style.display="none";
  $("gameScreen").style.display="block";
  $("result").style.display="none";
-
  const c=cars[selected];
- player=makeCar(-Math.PI/2,0,color,false);
- player.speed=0;
+ player=makeCar(START_ANGLE,0,color);
  player.power=c.power;
  player.handling=c.handling/80;
- player.vx=0;
- player.vy=0;
-
  const setting=levels[difficulty];
  opponents=[];
  const aiColors=["#ff455c","#ffb33f","#ad69ff","#eeeeee","#35e58a"];
-
  for(let i=0;i<5;i++){
-  const t=-Math.PI/2-(i+1)*.075;
-  const lane=(i%2===0?-22:22);
-  const bot=makeCar(t,lane,aiColors[i],true,i);
+  const bot=makeCar(START_ANGLE-(i+1)*.075,i%2===0?-22:22,aiColors[i],true,i);
   bot.aiSpeed=setting.speed*(.94+Math.random()*.12);
   bot.skill=setting.skill;
   bot.turnPower=setting.turn;
   bot.avoid=setting.avoid;
   opponents.push(bot);
  }
-
- nitro=100;
- driftScore=0;
- totalDrift=0;
- lap=1;
- finish=false;
- playerAngle=-Math.PI/2;
- player.lastT=-Math.PI/2;
-
- keys={};
- running=true;
- last=performance.now();
-
- canvas.focus();
+ nitro=100;totalDrift=0;lap=0;finish=false;
+ raceDirection=0;lastCrossTime=0;
+ player.lastAngle=START_ANGLE;
+ keys={};running=true;last=performance.now();
  requestAnimationFrame(loop);
 }
-
 $("start").onclick=startRace;
-
 function wrapAngle(a){
  while(a>Math.PI)a-=Math.PI*2;
  while(a< -Math.PI)a+=Math.PI*2;
  return a;
 }
-
 function updatePlayer(dt){
  const p=player;
-
- const throttle=keys.w;
- const brake=keys.s;
- const left=keys.a;
- const right=keys.d;
- const boosting=keys.space&&nitro>0;
- const drifting=keys.Shift;
-
+ const throttle=keys.w,brake=keys.s,left=keys.a,right=keys.d;
+ const boosting=keys.space&&nitro>0,drifting=keys.Shift;
  let maxSpeed=(5.4+(cars[selected].speed-85)*.025)*p.power;
-
- if(boosting){
-  maxSpeed*=1.55;
-  nitro=Math.max(0,nitro-23*dt);
- }else{
-  nitro=Math.min(100,nitro+7*dt);
- }
-
+ if(boosting){maxSpeed*=1.55;nitro=Math.max(0,nitro-23*dt)}
+ else nitro=Math.min(100,nitro+7*dt);
  if(throttle)p.speed+=.14*dt*(cars[selected].accel/80);
  else p.speed*=Math.pow(.985,dt);
-
  if(brake)p.speed-=.19*dt;
-
  p.speed=Math.max(-2.2,Math.min(maxSpeed,p.speed));
-
  const turn=(left?-1:0)+(right?1:0);
-
- if(turn){
-  const turnRate=.042*(.65+p.speed/5.5)*p.handling;
-  p.angle+=turn*turnRate*dt*(drifting?1.5:1);
- }
-
- const targetVx=Math.cos(p.angle)*p.speed;
- const targetVy=Math.sin(p.angle)*p.speed;
+ if(turn)p.angle+=turn*.042*(.65+p.speed/5.5)*p.handling*dt*(drifting?1.5:1);
+ const tx=Math.cos(p.angle)*p.speed,ty=Math.sin(p.angle)*p.speed;
  const grip=drifting?.045:.19;
-
- p.vx+=(targetVx-p.vx)*grip*dt;
- p.vy+=(targetVy-p.vy)*grip*dt;
-
- p.x+=p.vx*dt;
- p.y+=p.vy*dt;
-
+ p.vx+=(tx-p.vx)*grip*dt;
+ p.vy+=(ty-p.vy)*grip*dt;
+ p.x+=p.vx*dt;p.y+=p.vy*dt;
  const speedNow=Math.hypot(p.vx,p.vy);
-
- if(drifting&&speedNow>2.2&&turn){
-  driftScore+=Math.round(speedNow*dt);
-  totalDrift+=Math.round(speedNow*dt);
- }
-
- const dist=trackDistance(p.x,p.y);
-
- if(dist>ROAD*.5+30){
-  p.speed*=.965;
-  p.x-=p.vx*.12*dt;
-  p.y-=p.vy*.12*dt;
+ if(drifting&&speedNow>2.2&&turn)totalDrift+=Math.round(speedNow*dt);
+ if(trackDistance(p.x,p.y)>ROAD*.5+30){
+  p.speed*=.965;p.x-=p.vx*.12*dt;p.y-=p.vy*.12*dt;
  }
 }
-
 function trackDistance(x,y){
- const t=Math.atan2((y-CY)/RY,(x-CX)/RX);
- const p=track(t);
+ const t=Math.atan2((y-CY)/RY,(x-CX)/RX),p=track(t);
  return Math.hypot(x-p.x,y-p.y);
 }
-
 function updateAI(c,dt){
  const setting=levels[difficulty];
-
- const desired=Math.atan2(
-  track(c.t+.12,c.lane).y-c.y,
-  track(c.t+.12,c.lane).x-c.x
- );
-
- let difference=wrapAngle(desired-c.angle);
+ const desired=Math.atan2(track(c.t+.12,c.lane).y-c.y,track(c.t+.12,c.lane).x-c.x);
+ let diff=wrapAngle(desired-c.angle);
  let targetSpeed=c.aiSpeed*c.skill;
-
- const curve=Math.abs(
-  wrapAngle(trackAngle(c.t+.1)-trackAngle(c.t))
- );
-
+ const curve=Math.abs(wrapAngle(trackAngle(c.t+.1)-trackAngle(c.t)));
  if(curve>.12)targetSpeed*=.88;
-
  for(const other of [player,...opponents]){
   if(other===c)continue;
-
-  const dx=other.x-c.x;
-  const dy=other.y-c.y;
-  const d=Math.hypot(dx,dy);
-
+  const dx=other.x-c.x,dy=other.y-c.y,d=Math.hypot(dx,dy);
   if(d<48&&d>0){
-   const push=1-d/48;
-   difference+=Math.sign(
-    Math.sin(c.angle-Math.atan2(dy,dx))
-   )*push*.25*c.avoid;
-
+   diff+=Math.sign(Math.sin(c.angle-Math.atan2(dy,dx)))*(1-d/48)*.25*c.avoid;
    if(d<30)targetSpeed*=.88;
   }
  }
-
  const maxTurn=(c.turnPower/100)*setting.turn*dt;
-
- c.angle+=Math.max(-maxTurn,Math.min(maxTurn,difference));
-
+ c.angle+=Math.max(-maxTurn,Math.min(maxTurn,diff));
  c.currentSpeed+=(targetSpeed-c.currentSpeed)*.035*dt;
  c.currentSpeed=Math.max(1.8,Math.min(6.5,c.currentSpeed));
-
  c.x+=Math.cos(c.angle)*c.currentSpeed*dt;
  c.y+=Math.sin(c.angle)*c.currentSpeed*dt;
-
  const actualT=Math.atan2((c.y-CY)/RY,(c.x-CX)/RX);
  const delta=wrapAngle(actualT-c.prevT);
-
- if(delta>0.01)c.t+=delta;
-
+ if(delta>0)c.t+=delta;
  c.prevT=actualT;
-
  if(c.t>Math.PI*2)c.t-=Math.PI*2;
 }
 
-function updateProgress(){
- const t=Math.atan2(
+/* سیستم جدید تشخیص عبور از خط شروع */
+function updateLap(){
+ const currentAngle=Math.atan2(
   (player.y-CY)/RY,
   (player.x-CX)/RX
  );
 
- const delta=wrapAngle(t-playerAngle);
+ const previousAngle=player.lastAngle;
+ const delta=wrapAngle(currentAngle-previousAngle);
 
- if(delta>0&&delta<.4){
-  playerAngle=t;
+ const crossedForward=
+  previousAngle>2.8 && currentAngle< -2.8 && delta>0;
 
-  if(t<-.5&&t>-2.5&&player.lastT>.5){
+ const crossedBackward=
+  previousAngle< -2.8 && currentAngle>2.8 && delta<0;
+
+ if(crossedForward){
+  const now=performance.now();
+  if(now-lastCrossTime>2500){
    lap++;
-   if(lap>3)endRace();
+   lastCrossTime=now;
+   if(lap>=3)endRace();
   }
- }else if(delta<0&&delta>-.4){
-  playerAngle=t;
  }
 
- player.lastT=t;
+ player.lastAngle=currentAngle;
 
- opponents.forEach(c=>{
-  const angle=Math.atan2(
-   (c.y-CY)/RY,
-   (c.x-CX)/RX
-  );
-
-  let d=wrapAngle(angle-c.prevT);
-
-  if(d>0)c.t+=d;
-
-  c.prevT=angle;
-
-  if(c.t>Math.PI*2){
-   c.t-=Math.PI*2;
-   c.lap++;
-  }
- });
+ if(crossedBackward){
+  player.lastAngle=currentAngle;
+ }
 }
 
 function drawTrack(){
- ctx.fillStyle="#193c2a";
- ctx.fillRect(0,0,W,H);
+ ctx.fillStyle="#193c2a";ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle="#ffffff12";ctx.lineWidth=1;
+ for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+ for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ ctx.beginPath();ctx.ellipse(CX,CY,RX,RY,0,0,Math.PI*2);
+ ctx.strokeStyle="#303844";ctx.lineWidth=ROAD;ctx.stroke();
+ ctx.beginPath();ctx.ellipse(CX,CY,RX,RY,0,0,Math.PI*2);
+ ctx.strokeStyle="#e9e9e9";ctx.lineWidth=3;ctx.setLineDash([18,18]);ctx.stroke();ctx.setLineDash([]);
+ ctx.beginPath();ctx.ellipse(CX,CY,RX+ROAD/2,RY+ROAD*.34,0,0,Math.PI*2);
+ ctx.strokeStyle="#b8b8b8";ctx.lineWidth=3;ctx.stroke();
+ ctx.beginPath();ctx.ellipse(CX,CY,RX-ROAD/2,RY-ROAD*.34,0,0,Math.PI*2);
+ ctx.strokeStyle="#b8b8b8";ctx.lineWidth=3;ctx.stroke();
+ ctx.fillStyle="#0d1b14";ctx.beginPath();ctx.ellipse(CX,CY,RX-ROAD*.7,RY-ROAD*.7,0,0,Math.PI*2);ctx.fill();
 
- ctx.strokeStyle="#ffffff12";
- ctx.lineWidth=1;
-
- for(let x=0;x<W;x+=40){
-  ctx.beginPath();
-  ctx.moveTo(x,0);
-  ctx.lineTo(x,H);
-  ctx.stroke();
- }
-
- for(let y=0;y<H;y+=40){
-  ctx.beginPath();
-  ctx.moveTo(0,y);
-  ctx.lineTo(W,y);
-  ctx.stroke();
- }
-
- ctx.beginPath();
- ctx.ellipse(CX,CY,RX,RY,0,0,Math.PI*2);
- ctx.strokeStyle="#303844";
- ctx.lineWidth=ROAD;
- ctx.stroke();
-
- ctx.beginPath();
- ctx.ellipse(CX,CY,RX,RY,0,0,Math.PI*2);
- ctx.strokeStyle="#e9e9e9";
- ctx.lineWidth=3;
- ctx.setLineDash([18,18]);
- ctx.stroke();
- ctx.setLineDash([]);
-
- ctx.beginPath();
- ctx.ellipse(CX,CY,RX+ROAD/2,RY+ROAD*.34,0,0,Math.PI*2);
- ctx.strokeStyle="#b8b8b8";
- ctx.lineWidth=3;
- ctx.stroke();
-
- ctx.beginPath();
- ctx.ellipse(CX,CY,RX-ROAD/2,RY-ROAD*.34,0,0,Math.PI*2);
- ctx.strokeStyle="#b8b8b8";
- ctx.lineWidth=3;
- ctx.stroke();
-
- ctx.fillStyle="#0d1b14";
- ctx.beginPath();
- ctx.ellipse(CX,CY,RX-ROAD*.7,RY-ROAD*.7,0,0,Math.PI*2);
- ctx.fill();
-
- const start=track(-Math.PI/2);
- ctx.save();
- ctx.translate(start.x,start.y);
-
+ /* خط شروع در بالای پیست */
+ const start=track(START_ANGLE);
+ ctx.save();ctx.translate(start.x,start.y);
  for(let i=0;i<8;i++){
   ctx.fillStyle=i%2?"#111":"#fff";
   ctx.fillRect(-18+i*5,-48,5,96);
  }
-
  ctx.restore();
 }
-
 function drawCar(c,isPlayer=false){
- ctx.save();
- ctx.translate(c.x,c.y);
- ctx.rotate(c.angle);
-
- ctx.fillStyle="#0008";
- ctx.fillRect(-17,-9,36,23);
-
- ctx.fillStyle=c.color;
- ctx.beginPath();
- ctx.roundRect(-18,-10,36,20,6);
- ctx.fill();
-
- ctx.fillStyle="#111e2c";
- ctx.fillRect(-7,-8,15,16);
-
- ctx.fillStyle="#b8f5ff";
- ctx.fillRect(10,-7,5,5);
- ctx.fillRect(10,2,5,5);
-
- ctx.fillStyle="#ff3d4c";
- ctx.fillRect(-17,-7,3,5);
- ctx.fillRect(-17,2,3,5);
-
- if(isPlayer){
-  ctx.strokeStyle="#fff";
-  ctx.lineWidth=2;
-  ctx.strokeRect(-21,-13,42,26);
- }
-
+ ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.angle);
+ ctx.fillStyle="#0008";ctx.fillRect(-17,-9,36,23);
+ ctx.fillStyle=c.color;ctx.beginPath();ctx.roundRect(-18,-10,36,20,6);ctx.fill();
+ ctx.fillStyle="#111e2c";ctx.fillRect(-7,-8,15,16);
+ ctx.fillStyle="#b8f5ff";ctx.fillRect(10,-7,5,5);ctx.fillRect(10,2,5,5);
+ ctx.fillStyle="#ff3d4c";ctx.fillRect(-17,-7,3,5);ctx.fillRect(-17,2,3,5);
+ if(isPlayer){ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.strokeRect(-21,-13,42,26)}
  ctx.restore();
 }
-
-function draw(){
- drawTrack();
- opponents.forEach(c=>drawCar(c));
- drawCar(player,true);
-}
-
+function draw(){drawTrack();opponents.forEach(c=>drawCar(c));drawCar(player,true)}
 function loop(now){
  if(!running)return;
-
- const dt=Math.min((now-last)/16.67,2);
- last=now;
-
+ const dt=Math.min((now-last)/16.67,2);last=now;
  updatePlayer(dt);
  opponents.forEach(c=>updateAI(c,dt));
- updateProgress();
+ updateLap();
 
  const order=[player,...opponents].sort((a,b)=>{
   const progressA=(a.lap||0)*Math.PI*2+(a.t||0);
@@ -541,112 +333,61 @@ function loop(now){
   return progressB-progressA;
  });
 
- const rank=order.indexOf(player)+1;
-
  $("lap").textContent=Math.min(lap,3)+" / ۳";
- $("rank").textContent=rank+" / ۶";
- $("speed").textContent=Math.round(
-  Math.hypot(player.vx,player.vy)*22
- );
+ $("rank").textContent=(order.indexOf(player)+1)+" / ۶";
+ $("speed").textContent=Math.round(Math.hypot(player.vx,player.vy)*22);
  $("drift").textContent=totalDrift;
  $("nitroText").textContent=Math.round(nitro)+"٪";
-
  draw();
  requestAnimationFrame(loop);
 }
-
 function endRace(){
  if(finish)return;
-
- finish=true;
- running=false;
-
+ finish=true;running=false;
  const order=[player,...opponents].sort((a,b)=>{
-  return ((b.lap||0)*Math.PI*2+(b.t||0))-
-         ((a.lap||0)*Math.PI*2+(a.t||0));
+  return ((b.lap||0)*Math.PI*2+(b.t||0))-((a.lap||0)*Math.PI*2+(a.t||0));
  });
-
  const rank=order.indexOf(player)+1;
  const reward=rank===1?500:rank===2?300:rank===3?150:50;
-
- coins+=reward;
- $("coins").textContent=coins;
-
- $("resultTitle").textContent=
-  rank===1?"🏆 قهرمان شدی!":"🏁 مسابقه تمام شد!";
-
- $("resultText").textContent=
-  "رتبه: "+rank+" از ۶ | جایزه: "+reward+" سکه";
-
+ coins+=reward;$("coins").textContent=coins;
+ $("resultTitle").textContent=rank===1?"🏆 قهرمان شدی!":"🏁 مسابقه تمام شد!";
+ $("resultText").textContent="رتبه: "+rank+" از ۶ | جایزه: "+reward+" سکه";
  $("result").style.display="flex";
 }
-
 function backToGarage(){
- running=false;
- keys={};
+ running=false;keys={};
  $("gameScreen").style.display="none";
  $("garage").style.display="block";
  $("result").style.display="none";
 }
-
 $("back").onclick=backToGarage;
 $("again").onclick=backToGarage;
 
-/* کنترل اصلاح‌شده کیبورد */
-function handleKeyDown(e){
- const code=e.code;
-
+function keyDown(e){
  const map={
-  KeyW:"w",
-  ArrowUp:"w",
-  KeyS:"s",
-  ArrowDown:"s",
-  KeyA:"a",
-  ArrowLeft:"a",
-  KeyD:"d",
-  ArrowRight:"d",
-  Space:"space",
-  ShiftLeft:"Shift",
-  ShiftRight:"Shift"
+  KeyW:"w",ArrowUp:"w",
+  KeyS:"s",ArrowDown:"s",
+  KeyA:"a",ArrowLeft:"a",
+  KeyD:"d",ArrowRight:"d",
+  Space:"space",ShiftLeft:"Shift",ShiftRight:"Shift"
  };
-
- const key=map[code];
- if(!key)return;
-
- e.preventDefault();
- keys[key]=true;
+ const k=map[e.code];
+ if(k){e.preventDefault();keys[k]=true}
 }
-
-function handleKeyUp(e){
- const code=e.code;
-
+function keyUp(e){
  const map={
-  KeyW:"w",
-  ArrowUp:"w",
-  KeyS:"s",
-  ArrowDown:"s",
-  KeyA:"a",
-  ArrowLeft:"a",
-  KeyD:"d",
-  ArrowRight:"d",
-  Space:"space",
-  ShiftLeft:"Shift",
-  ShiftRight:"Shift"
+  KeyW:"w",ArrowUp:"w",
+  KeyS:"s",ArrowDown:"s",
+  KeyA:"a",ArrowLeft:"a",
+  KeyD:"d",ArrowRight:"d",
+  Space:"space",ShiftLeft:"Shift",ShiftRight:"Shift"
  };
-
- const key=map[code];
- if(!key)return;
-
- e.preventDefault();
- keys[key]=false;
+ const k=map[e.code];
+ if(k){e.preventDefault();keys[k]=false}
 }
-
-window.addEventListener("keydown",handleKeyDown);
-window.addEventListener("keyup",handleKeyUp);
-
-window.addEventListener("blur",()=>{
- keys={};
-});
+window.addEventListener("keydown",keyDown);
+window.addEventListener("keyup",keyUp);
+window.addEventListener("blur",()=>keys={});
 
 showCar();
 </script>
